@@ -32916,7 +32916,7 @@
       "boot_trace_reduction_pct": 30.010391941314662
     }
   ],
-  "phase3_refs": {
+  "model_refs": {
     "ols_se_lags": {
       "nw_rule": 10,
       "andrews": 42,

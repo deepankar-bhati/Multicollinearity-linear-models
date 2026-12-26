@@ -28,8 +28,8 @@ Chronological splitting. ``TimeSeriesSplit(gap=g)`` removes g ROWS between train
 and test, not g clock hours. Complete-case rows have gaps, so the clock-hour
 separation is reported for every fold (``fold_report``).
 
-Run ``python -m src.models`` to print every Phase 3 check and write
-``results/models.json``. No test-fold metric is computed here (that is Phase 4):
+Run ``python -m src.models`` to print every model check and write
+``results/models.json``. No test-fold metric is computed here (see ``src.evaluate``):
 outer folds are used only to show what the inner, train-only tuning selects.
 """
 
@@ -572,7 +572,7 @@ def write_models(report: dict[str, Any], path: Path = config.MODELS_JSON) -> Pat
 def _print_summary(r: dict[str, Any]) -> None:
     bar = "=" * 110
     print(bar)
-    print(f"PHASE 3 - primary design, n={r['n']}. No test-fold metrics here (Phase 4).")
+    print(f"MODEL CHECKS - primary design, n={r['n']}. No test-fold metrics here (see src.evaluate).")
     print(bar)
 
     print("\nGAP ABLATION: sklearn TimeSeriesSplit gap counts ROWS; clock-hour separation per fold")
@@ -645,7 +645,7 @@ def _print_summary(r: dict[str, Any]) -> None:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description="Phase 3 model checks (no test-fold metrics).")
+    parser = argparse.ArgumentParser(description="Model checks (no test-fold metrics).")
     parser.add_argument("--no-write", action="store_true")
     args = parser.parse_args(argv)
     report = run_models()

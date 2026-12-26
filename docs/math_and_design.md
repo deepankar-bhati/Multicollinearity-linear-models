@@ -1,8 +1,7 @@
-# Math and design: interview defence sheet
+# Math and design notes
 
-**Part A** is the one-page whiteboard version. **Part B** gives twelve sceptical
-interviewer questions with crisp answers. **Part C** is the detailed reference behind
-both. Every number comes from `results/metrics.json`, `results/diagnostics.json`,
+**Part A** summarises the key results. **Part B** is an FAQ on the design choices.
+**Part C** is the detailed reference behind both. Every number comes from `results/metrics.json`, `results/diagnostics.json`,
 `results/models.json` or `results/data_audit.json` (`python -m src.run_pipeline`).
 The C6H6 basis comparison, the NOx fold statistics and the PCR fold breakdown are in
 `metrics.json → supplementary`. All numbers are for
@@ -11,7 +10,7 @@ rows, 5 expanding-window folds with `gap = 24` rows, mean ± SD over folds.
 
 ---
 
-## Part A: whiteboard sheet
+## Part A: summary
 
 ### A1. Ridge penalty scaling: HKB vs Lawless–Wang
 
@@ -109,7 +108,7 @@ training predictor variance and 0.0009 of training R², yet its test-block score
 corr² 0.158 with CO (`supplementary.pcr_fold_breakdown`). On the full sample, PC7 (0.51% of variance)
 carries R² 0.0216, more than PC5 and PC6 together.
 
-### A8. Precision caveats (say these before being asked)
+### A8. Precision caveats
 
 - **The paired fold t-test is descriptive.** Ridge-TSCV − PCR R² is +0.0193 (t = 1.46,
   p = 0.218). Expanding-window training sets overlap heavily, so the 5 folds are not
@@ -126,76 +125,76 @@ carries R² 0.0216, more than PC5 and PC6 together.
 
 ---
 
-## Part B: twelve sceptical questions
+## Part B: FAQ
 
-**1. "I computed VIFs on these columns and got values above 100. Why is yours 15?"**
-Most likely the intercept is missing. Without a constant, raw columns give 17–179,
+**1. Why must VIF include an intercept?**
+Without a constant, the raw columns give VIFs of 17–179 instead of a maximum of 15.15,
 because the auxiliary R² is then uncentred: it rewards columns for having means far from
-zero, not only for depending on each other. With an intercept the maximum is 15.15,
+zero, not only for depending on each other. The maximum of 15.15 is
 checked against diag(R⁻¹) to < 1e-8. Across all designs the largest correct VIF is
 65.49, and only with the sensor-derived benzene column.
 
-**2. "A condition index of 40,000 is catastrophic, isn't it?"**
-That is the raw design, so it mostly measures units. On Belsley's unit-length scaling
+**2. How should the raw condition index of about 40,000 be read?**
+It comes from the raw design, so it mostly measures units. On Belsley's unit-length scaling
 it is 64.4: real, strong dependence (> 30), and it names the culprits. Centred, it is
-10.85. I report all three and say which question each one answers.
+10.85. All three are reported because each answers a different question.
 
-**3. "Ridge barely beat OLS. Did you tune it badly?"**
-No. Five independent rules (HKB, LW, GCV, LOO, nested TS-CV) all choose α between 0.45
+**3. Why does ridge barely improve on OLS?**
+Tuning is not the cause. Five independent rules (HKB, LW, GCV, LOO, nested TS-CV) all choose α between 0.45
 and 3.98, and none sits on the 1e-4 to 1e7 grid edge. With n = 7,344 the smallest
 eigenvalue of Z′Z is 262.7, so these α remove 0.25–2.21% of analytical variance. Ridge
 has little to fix when n ≫ p.
 
-**4. "Could ridge cut coefficient variance by, say, 25% without hurting accuracy?"**
+**4. Can ridge cut coefficient variance by 25% without hurting accuracy?**
 Yes, at α = 56.91: out-of-sample R² is 0.8392, against 0.8391 for OLS. But no
 data-driven rule selects that α. The 25% is also analytical, so it assumes i.i.d. errors;
 the calendar-day bootstrap gives 30.01% at the same α. A variance reduction means little
 without its α, its error assumptions and its accuracy, since α → ∞ removes 100%.
 
-**5. "Why do HKB and LW disagree about scaling?"**
+**5. Why do HKB and LW scale differently?**
 HKB's denominator b′b scales as 1/n, which cancels the n in α = n·k. LW's denominator is
 the fitted sum of squares, which does not scale at all. Plug LW into standardised data
 naively and α comes out 7,344× too small. This is tested.
 
-**6. "Why not trust the OLS standard errors?"**
+**6. Why not trust the OLS standard errors?**
 Durbin–Watson is 0.50 and Breusch–Pagan LM is 846.5. The block bootstrap says the
 textbook variance is 8.45× too small; HAC SEs are 2.2–3.7× larger. Under HAC,
 `PT08.S5` (t −4.0 → −1.1) and `RH` (t −2.6 → −1.2) are no longer significant.
 
-**7. "Why gap = 24 and not 58, where the ACF dies?"**
-It doesn't die at 58. That is where the daily cycle crosses zero; lag 72 is back to
+**7. Why gap = 24 and not 58, where the ACF first reaches zero?**
+Dependence does not end at 58. That is where the daily cycle crosses zero; lag 72 is back to
 +0.144. No finite gap removes diurnal dependence. 24 rows (≥ 25 clock hours; sklearn
 counts rows) removes the strong short-range part. The ablation barely moves OLS R²:
 0.8412 at gap 0, 0.8391 at gap 24, 0.8384 at gap 72.
 
-**8. "Random K-fold gives 0.887. Why report 0.839?"**
+**8. Why not use random K-fold?**
 Shuffling puts neighbouring hours (ρ₁ ≈ 0.75) in train and test, so the model is
 graded on near-copies of its training rows. Every model gets 0.8867 there, which
 inflates R² by +0.043 to +0.062 and hides the fold-to-fold spread (SD 0.0135 vs
 0.04–0.06). It is reported only as a labelled leaky baseline.
 
-**9. "Isn't Ridge-TSCV (0.8438) better than OLS (0.8391)?"**
+**9. Is Ridge-TSCV (0.8438) better than OLS (0.8391)?**
 Not demonstrably. The paired difference is +0.0048 (p = 0.507, descriptive), and it
 comes mostly from fold 0, the smallest training set (n_train = 1,200), where inner CV
 chose α = 44.7 (+0.0305 R² there). In the other folds Ridge-TSCV is 0.0061 *below*
 OLS (fold 1) and within 0.0010 of it (folds 2–4).
 
-**10. "Adding benzene improved R² by 0.036. Doesn't that show collinear features help?"**
+**10. Adding benzene improves R² by 0.036. Does that show collinear features help?**
 No. Benzene is a monotone transform of S2, so it acts as a curvature term. Adding S2²
 gives 0.8750 vs 0.8754 with benzene. The right fix is a nonlinear S2 term, not a
 redundant column that pushes max VIF from 15 to 61.
 
-**11. "You already knew C6H6 is a curve in S2. Isn't adding S2² cherry-picking?"**
-For p = 11 on its own, that is a fair charge. So p = 15 squares all five metal-oxide sensors
+**11. Is adding S2² cherry-picking, given that C6H6 is a curve in S2?**
+For p = 11 on its own, it could be. So p = 15 squares all five metal-oxide sensors
 and picks none: their response curves are nonlinear in general, not just S2's. It does at
 least as well (OLS R² 0.8838, against 0.8799 for p = 11 and 0.8391 for p = 8). The
 one-square-at-a-time ablation (§7) agrees: every sensor square beats the harmonic-only
 reference, by +0.0105 to +0.0441, with S2² first. No meteorological square helps by more than
 0.0001, and T² costs 0.0465, because fold 0 extrapolates in temperature. What p = 15 does not
-fix: I specified these designs after seeing the primary results, on the same folds. The gain
+fix: these designs were specified after the primary results were known, on the same folds. The gain
 is exploratory until it is confirmed on new data.
 
-**12. "When does ridge actually earn its place here?"**
+**12. When is ridge useful here?**
 - **p = 8: barely.** With n ≫ p the smallest eigenvalue of Z′Z is 262.7. The median outer α
   of 7.08 removes 3.86% of analytical variance (5.12% by bootstrap) and moves median R² by
   +0.0001.
@@ -330,7 +329,7 @@ The two agree to within 5% here, so the gap structure does not drive the conclus
 (t: −4.0 → −1.1) and `RH` (t: −2.6 → −1.2). HC3 alone (heteroscedasticity only) changes
 SEs by 0.90–2.29× (largest for S2), so autocorrelation is the larger effect.
 
-### 2.3 Bootstrap for coefficient variance (run in Phase 4)
+### 2.3 Bootstrap for coefficient variance
 
 Requirements: respect gaps, keep the diurnal cycle, use all rows, and use a fixed seed
 (42). The bootstrap measures the sampling variance of the **full-sample** coefficients,
@@ -461,7 +460,7 @@ folds and bootstrap resamples.
 
 ---
 
-## 6. Phase 4 results: what the evaluation shows
+## 6. What the evaluation shows
 
 All numbers come from `results/metrics.json` (written by `python -m src.run_pipeline`).
 Primary design, n = 7,344, five expanding-window folds of 1,224 test rows. Test R² uses

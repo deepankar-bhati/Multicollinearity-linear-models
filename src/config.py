@@ -215,7 +215,7 @@ DEFAULT_GAP_ROWS: int = 24
 ALPHA_GRID: np.ndarray = np.logspace(-4, 7, 221)
 
 # --------------------------------------------------------------------------- #
-# Evaluation / bootstrap conventions (Phase 4)
+# Evaluation / bootstrap conventions
 # --------------------------------------------------------------------------- #
 LEAKY_KFOLD_SPLITS: int = 5
 BOOTSTRAP_B: int = 1000

@@ -1,4 +1,4 @@
-"""Phase 4: chronological evaluation, leakage baseline, variance audit, bootstrap.
+"""Chronological evaluation, leakage baseline, variance audit, bootstrap.
 
 Outer evaluation
 ----------------

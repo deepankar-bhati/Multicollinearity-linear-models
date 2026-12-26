@@ -306,7 +306,7 @@ def test_raw_primary_residuals_strongly_autocorrelated(clean):
 
 
 # --------------------------------------------------------------------------- #
-# Additions after Phase 2 review
+# Further diagnostics checks
 # --------------------------------------------------------------------------- #
 
 

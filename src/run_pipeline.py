@@ -110,7 +110,7 @@ def build_metrics(ev: dict[str, Any], mod: dict[str, Any]) -> dict[str, Any]:
         "analytical_variance": ev["analytical_variance"],
         "tradeoff_outer_cv": ev["tradeoff_outer_cv"],
         "bootstrap_alpha_curve_calendar_day": ev["bootstrap"]["calendar_day"]["alpha_curve"],
-        "phase3_refs": {"ols_se_lags": mod["ols_se"]["lags"], "andrews": mod["ols_se"]["andrews"]},
+        "model_refs": {"ols_se_lags": mod["ols_se"]["lags"], "andrews": mod["ols_se"]["andrews"]},
         "supplementary": ev["supplementary"],
         "regime_extension": ev["regime_extension"],
     }
@@ -358,7 +358,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     print("[2/6] diagnostics")
     diag_raw = diagnostics.compute_diagnostics(df)
     diagnostics.write_diagnostics(diagnostics.run_diagnostics(diag_raw))
-    print("[3/6] models (Phase 3 checks)")
+    print("[3/6] models")
     mod = models.run_models()
     models.write_models(mod)
     print("[4/6] evaluation + bootstrap")

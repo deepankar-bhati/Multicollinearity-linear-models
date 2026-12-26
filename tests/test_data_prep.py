@@ -295,7 +295,7 @@ def test_raw_c6h6_is_monotone_function_of_s2(raw_and_clean):
 
 
 # --------------------------------------------------------------------------- #
-# Additions after Phase 1 review
+# Short gaps and further raw-data facts
 # --------------------------------------------------------------------------- #
 
 
