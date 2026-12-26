@@ -1,0 +1,617 @@
+{
+  "source": {
+    "path": "data/raw/AirQualityUCI.xlsx",
+    "sheet": "AirQualityUCI",
+    "sha256": "c92d102bb35cd4c0b42c0b6a1336c4065ccdca7069f80a6890ee1b7e3124bd5d",
+    "sha256_matches_expected": true,
+    "pandas_version": "3.1.2"
+  },
+  "raw_shape": [
+    9357,
+    15
+  ],
+  "raw_dtypes": {
+    "Date": "datetime64[us]",
+    "Time": "object",
+    "CO(GT)": "float64",
+    "PT08.S1(CO)": "float64",
+    "NMHC(GT)": "int64",
+    "C6H6(GT)": "float64",
+    "PT08.S2(NMHC)": "float64",
+    "NOx(GT)": "float64",
+    "PT08.S3(NOx)": "float64",
+    "NO2(GT)": "float64",
+    "PT08.S4(NO2)": "float64",
+    "PT08.S5(O3)": "float64",
+    "T": "float64",
+    "RH": "float64",
+    "AH": "float64"
+  },
+  "raw_nan_counts": {
+    "CO(GT)": 0,
+    "PT08.S1(CO)": 0,
+    "NMHC(GT)": 0,
+    "C6H6(GT)": 0,
+    "PT08.S2(NMHC)": 0,
+    "NOx(GT)": 0,
+    "PT08.S3(NOx)": 0,
+    "NO2(GT)": 0,
+    "PT08.S4(NO2)": 0,
+    "PT08.S5(O3)": 0,
+    "T": 0,
+    "RH": 0,
+    "AH": 0
+  },
+  "timestamps": {
+    "n": 9357,
+    "start": "2004-03-10T18:00:00",
+    "end": "2005-04-04T14:00:00",
+    "n_nat": 0,
+    "n_duplicates": 0,
+    "monotonic_increasing": true,
+    "n_diffs": 9356,
+    "n_diffs_not_equal_step": 0,
+    "contiguous": true,
+    "dtype": "datetime64[us]"
+  },
+  "sentinel": {
+    "value": -200.0,
+    "counts": {
+      "CO(GT)": 1683,
+      "PT08.S1(CO)": 366,
+      "NMHC(GT)": 8443,
+      "C6H6(GT)": 366,
+      "PT08.S2(NMHC)": 366,
+      "NOx(GT)": 1639,
+      "PT08.S3(NOx)": 366,
+      "NO2(GT)": 1642,
+      "PT08.S4(NO2)": 366,
+      "PT08.S5(O3)": 366,
+      "T": 366,
+      "RH": 366,
+      "AH": 366
+    },
+    "near_sentinel_non_exact_counts": {
+      "CO(GT)": 0,
+      "PT08.S1(CO)": 0,
+      "NMHC(GT)": 0,
+      "C6H6(GT)": 0,
+      "PT08.S2(NMHC)": 0,
+      "NOx(GT)": 0,
+      "PT08.S3(NOx)": 0,
+      "NO2(GT)": 0,
+      "PT08.S4(NO2)": 0,
+      "PT08.S5(O3)": 0,
+      "T": 0,
+      "RH": 0,
+      "AH": 0
+    }
+  },
+  "negative_temperature": {
+    "n": 14,
+    "min": -1.8999999761581,
+    "preserved_after_cleaning": true
+  },
+  "missingness_summary": [
+    {
+      "column": "CO(GT)",
+      "n_missing": 1683,
+      "frac_missing": 0.17986534145559474,
+      "n_observed": 7674,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 187,
+      "longest_run": 173
+    },
+    {
+      "column": "PT08.S1(CO)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "NMHC(GT)",
+      "n_missing": 8443,
+      "frac_missing": 0.9023191193758683,
+      "n_observed": 914,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2004-05-01T00:00:00",
+      "n_missing_runs": 6,
+      "longest_run": 8126
+    },
+    {
+      "column": "C6H6(GT)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "PT08.S2(NMHC)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "NOx(GT)",
+      "n_missing": 1639,
+      "frac_missing": 0.17516297958747462,
+      "n_observed": 7718,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 344,
+      "longest_run": 173
+    },
+    {
+      "column": "PT08.S3(NOx)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "NO2(GT)",
+      "n_missing": 1642,
+      "frac_missing": 0.1754835951693919,
+      "n_observed": 7715,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 344,
+      "longest_run": 173
+    },
+    {
+      "column": "PT08.S4(NO2)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "PT08.S5(O3)",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "T",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "RH",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    },
+    {
+      "column": "AH",
+      "n_missing": 366,
+      "frac_missing": 0.0391151009939083,
+      "n_observed": 8991,
+      "first_observed": "2004-03-10T18:00:00",
+      "last_observed": "2005-04-04T14:00:00",
+      "n_missing_runs": 16,
+      "longest_run": 76
+    }
+  ],
+  "sensor_block_outage": {
+    "columns": [
+      "PT08.S1(CO)",
+      "PT08.S2(NMHC)",
+      "PT08.S3(NOx)",
+      "PT08.S4(NO2)",
+      "PT08.S5(O3)",
+      "T",
+      "RH",
+      "AH",
+      "C6H6(GT)"
+    ],
+    "masks_identical": true,
+    "n_rows": 366,
+    "n_runs": 16,
+    "runs": [
+      {
+        "index": 14,
+        "start": "2005-02-08T17:00:00",
+        "end": "2005-02-11T20:00:00",
+        "length": 76
+      },
+      {
+        "index": 10,
+        "start": "2004-12-14T17:00:00",
+        "end": "2004-12-17T19:00:00",
+        "length": 75
+      },
+      {
+        "index": 12,
+        "start": "2005-01-02T21:00:00",
+        "end": "2005-01-05T00:00:00",
+        "length": 52
+      },
+      {
+        "index": 6,
+        "start": "2004-08-26T06:00:00",
+        "end": "2004-08-28T02:00:00",
+        "length": 45
+      },
+      {
+        "index": 3,
+        "start": "2004-06-19T14:00:00",
+        "end": "2004-06-21T03:00:00",
+        "length": 38
+      },
+      {
+        "index": 1,
+        "start": "2004-04-08T23:00:00",
+        "end": "2004-04-09T22:00:00",
+        "length": 24
+      },
+      {
+        "index": 2,
+        "start": "2004-05-25T19:00:00",
+        "end": "2004-05-26T08:00:00",
+        "length": 14
+      },
+      {
+        "index": 7,
+        "start": "2004-09-07T23:00:00",
+        "end": "2004-09-08T08:00:00",
+        "length": 10
+      },
+      {
+        "index": 13,
+        "start": "2005-01-28T17:00:00",
+        "end": "2005-01-29T01:00:00",
+        "length": 9
+      },
+      {
+        "index": 8,
+        "start": "2004-09-08T10:00:00",
+        "end": "2004-09-08T17:00:00",
+        "length": 8
+      },
+      {
+        "index": 11,
+        "start": "2004-12-24T19:00:00",
+        "end": "2004-12-24T23:00:00",
+        "length": 5
+      },
+      {
+        "index": 5,
+        "start": "2004-08-09T16:00:00",
+        "end": "2004-08-09T19:00:00",
+        "length": 4
+      },
+      {
+        "index": 0,
+        "start": "2004-04-01T14:00:00",
+        "end": "2004-04-01T16:00:00",
+        "length": 3
+      },
+      {
+        "index": 4,
+        "start": "2004-07-31T00:00:00",
+        "end": "2004-07-31T00:00:00",
+        "length": 1
+      },
+      {
+        "index": 9,
+        "start": "2004-10-01T14:00:00",
+        "end": "2004-10-01T14:00:00",
+        "length": 1
+      },
+      {
+        "index": 15,
+        "start": "2005-03-11T11:00:00",
+        "end": "2005-03-11T11:00:00",
+        "length": 1
+      }
+    ]
+  },
+  "nmhc": {
+    "n_observed": 914,
+    "first_observed": "2004-03-10T18:00:00",
+    "last_observed": "2004-05-01T00:00:00",
+    "window_rows": 1231,
+    "missing_inside_window": 317
+  },
+  "reference_analyser_gaps": {
+    "CO(GT)": {
+      "n_missing_total": 1683,
+      "n_missing_where_sensor_block_observed": 1647,
+      "n_missing_runs": 187,
+      "longest_run": 173
+    },
+    "NOx(GT)": {
+      "n_missing_total": 1639,
+      "n_missing_where_sensor_block_observed": 1595,
+      "n_missing_runs": 344,
+      "longest_run": 173
+    },
+    "NO2(GT)": {
+      "n_missing_total": 1642,
+      "n_missing_where_sensor_block_observed": 1598,
+      "n_missing_runs": 344,
+      "longest_run": 173
+    }
+  },
+  "complete_cases": {
+    "all_non_nmhc_columns": 6941,
+    "primary_co_from_sensors_met": 7344
+  },
+  "primary_complete_case_timestamps": {
+    "n": 7344,
+    "start": "2004-03-10T18:00:00",
+    "end": "2005-04-04T14:00:00",
+    "n_nat": 0,
+    "n_duplicates": 0,
+    "monotonic_increasing": true,
+    "n_diffs": 7343,
+    "n_diffs_not_equal_step": 195,
+    "contiguous": false,
+    "dtype": "datetime64[us]"
+  },
+  "short_gap_interpolation_sensitivity": {
+    "max_gap_hours": 3,
+    "n_complete_cases": 7344,
+    "n_recoverable_rows": 5
+  },
+  "target_short_gaps_not_imputed": {
+    "target": "CO(GT)",
+    "max_gap_hours": 3,
+    "all_hours": {
+      "n_runs": 187,
+      "n_runs_le_max_gap": 155,
+      "n_rows_in_runs_le_max_gap": 166,
+      "n_single_hour_runs": 145
+    },
+    "sensors_observed": {
+      "n_runs": 185,
+      "n_runs_le_max_gap": 153,
+      "n_rows_in_runs_le_max_gap": 164,
+      "n_single_hour_runs": 143
+    },
+    "single_hour_runs_by_hour_of_day": {
+      "2": 1,
+      "3": 1,
+      "4": 131,
+      "7": 1,
+      "8": 4,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "15": 1,
+      "18": 1
+    }
+  },
+  "physical_sanity": [
+    {
+      "column": "CO(GT)",
+      "unit": "mg/m^3",
+      "n_observed": 7674,
+      "min": 0.1,
+      "max": 11.9,
+      "lower_bound": 0.0,
+      "upper_bound": 50.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "PT08.S1(CO)",
+      "unit": "sensor response (a.u.)",
+      "n_observed": 8991,
+      "min": 647.25,
+      "max": 2039.75,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "NMHC(GT)",
+      "unit": "ug/m^3",
+      "n_observed": 914,
+      "min": 7.0,
+      "max": 1189.0,
+      "lower_bound": 0.0,
+      "upper_bound": 2000.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "C6H6(GT)",
+      "unit": "ug/m^3",
+      "n_observed": 8991,
+      "min": 0.14904773883376646,
+      "max": 63.74147644829163,
+      "lower_bound": 0.0,
+      "upper_bound": 200.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "PT08.S2(NMHC)",
+      "unit": "sensor response (a.u.)",
+      "n_observed": 8991,
+      "min": 383.25,
+      "max": 2214.0,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "NOx(GT)",
+      "unit": "ppb",
+      "n_observed": 7718,
+      "min": 2.0,
+      "max": 1479.0,
+      "lower_bound": 0.0,
+      "upper_bound": 5000.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "PT08.S3(NOx)",
+      "unit": "sensor response (a.u.)",
+      "n_observed": 8991,
+      "min": 322.0,
+      "max": 2682.75,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "NO2(GT)",
+      "unit": "ug/m^3",
+      "n_observed": 7715,
+      "min": 2.0,
+      "max": 339.7,
+      "lower_bound": 0.0,
+      "upper_bound": 1000.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "PT08.S4(NO2)",
+      "unit": "sensor response (a.u.)",
+      "n_observed": 8991,
+      "min": 551.0,
+      "max": 2775.0,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "PT08.S5(O3)",
+      "unit": "sensor response (a.u.)",
+      "n_observed": 8991,
+      "min": 221.0,
+      "max": 2522.75,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "T",
+      "unit": "deg C",
+      "n_observed": 8991,
+      "min": -1.8999999761581,
+      "max": 44.60000038147,
+      "lower_bound": -30.0,
+      "upper_bound": 50.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 14
+    },
+    {
+      "column": "RH",
+      "unit": "%",
+      "n_observed": 8991,
+      "min": 9.1750001907349,
+      "max": 88.72500038147,
+      "lower_bound": 0.0,
+      "upper_bound": 100.0,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    },
+    {
+      "column": "AH",
+      "unit": "absolute humidity (unit not documented by UCI)",
+      "n_observed": 8991,
+      "min": 0.1846790209991702,
+      "max": 2.2310357155831864,
+      "lower_bound": 0.0,
+      "upper_bound": null,
+      "n_below": 0,
+      "n_above": 0,
+      "n_negative": 0
+    }
+  ],
+  "no2_vs_nox": {
+    "n_pairs": 7715,
+    "n_no2_ppb_gt_nox_ppb": 5,
+    "conversion_ugm3_per_ppb": 1.88
+  },
+  "redundancy_screen": {
+    "c6h6_vs_s2": {
+      "n": 8991,
+      "pearson_r": 0.9819620292518836,
+      "spearman_rho": 1.0,
+      "n_distinct_s2": 3772,
+      "n_s2_values_with_multiple_c6h6": 0,
+      "strictly_increasing_in_s2": true,
+      "poly_r2": {
+        "1": 0.9642494268924778,
+        "2": 0.9999029083623227,
+        "3": 0.9999958614416135
+      }
+    },
+    "ah_vs_magnus": {
+      "n": 8991,
+      "pearson_r": 0.9988218480146503,
+      "linear_fit_r2": 0.9976450840714008,
+      "intercept": -0.029812428052623026,
+      "slope_per_gm3": 0.1381055103794407,
+      "linear_in_t_rh_r2": 0.8820098833377144
+    }
+  },
+  "c6h6_s2_pearson_by_sample": {
+    "all_valid_pairs": {
+      "n": 8991,
+      "pearson_r": 0.9819620292518844
+    },
+    "primary_complete_cases": {
+      "n": 7344,
+      "pearson_r": 0.9823704172818074
+    },
+    "all_non_nmhc_complete_cases": {
+      "n": 6941,
+      "pearson_r": 0.9827107831381149
+    }
+  }
+}
