@@ -76,10 +76,10 @@ give the most, so these are lower bounds. Newey–West HAC SEs at the Andrews ba
 3,772 distinct S2 values each map to one C6H6 value. On identical gap-24 folds, OLS
 R² is:
 
-- primary 0.8391
-- + C6H6 0.8754
-- + S2² 0.8750 (`supplementary.c6h6_basis_comparison`)
-- + log(S2) 0.8742 (`supplementary.c6h6_basis_comparison`)
+- primary: 0.8391
+- with C6H6 added: 0.8754
+- with S2² added: 0.8750 (`supplementary.c6h6_basis_comparison`)
+- with log(S2) added: 0.8742 (`supplementary.c6h6_basis_comparison`)
 
 S2 and S2² explain 0.999905 of C6H6's variance. **C6H6 helps only as a nonlinear basis
 function of S2.** It adds no new chemical signal, and collinearity does nothing to help.
@@ -324,10 +324,11 @@ With scores gₜ = xₜeₜ and Bartlett weights wⱼ = 1 − j/(L+1):
 
 The two agree to within 5% here, so the gap structure does not drive the conclusions.
 
-**Result.** HAC SEs are **1.9–4.0×** the ordinary SEs. At L = 42, t-statistics fall from
-62.6 to 16.9 for `PT08.S2`, and two coefficients lose significance: `PT08.S5(O3)`
-(t: −4.0 → −1.1) and `RH` (t: −2.6 → −1.2). HC3 alone (heteroscedasticity only) changes
-SEs by 0.90–2.29× (largest for S2), so autocorrelation is the larger effect.
+**Result.** At L = 42, HAC SEs are **2.2–3.7×** the ordinary SEs for the slopes (1.9–4.0×
+over the whole range L = 10 to 72). t-statistics fall from 62.6 to 16.9 for `PT08.S2`, and
+two coefficients lose significance: `PT08.S5(O3)` (t: −4.0 → −1.1) and `RH`
+(t: −2.6 → −1.2). HC3 alone (heteroscedasticity only) changes SEs by 0.90–2.29× (largest for
+S2), so autocorrelation is the larger effect.
 
 ### 2.3 Bootstrap for coefficient variance
 

@@ -267,3 +267,12 @@ def test_math_doc_ablation_rows(J):
             row = (f"| `{q['squared_feature']}`² | {_pm(q['r2_mean'], q['r2_std'])} | {_signed(q['delta_r2_vs_harmonic_only'])} | "
                    f"{q['n_folds_improved']} of 5 | {q['r2_folds'][0]:.4f} |")
         assert row in text, f"ablation row mismatch: {q['squared_feature']}"
+
+
+@pytest.mark.parametrize("doc", ("README.md", "data/README.md", "docs/math_and_design.md", "results/summary.md"))
+def test_markdown_tables_have_even_columns(doc):
+    """GitHub shows a table as plain text when the header and the |---| line differ in width."""
+    lines = (ROOT / doc).read_text(encoding="utf-8").splitlines()
+    widths = [len(re.findall(r"(?<!\\)\|", line)) if line.startswith("|") else 0 for line in lines]
+    uneven = [i for i in range(1, len(lines)) if widths[i - 1] and widths[i] and widths[i] != widths[i - 1]]
+    assert any(widths) and uneven == [], f"{doc}: column count changes after line(s) {uneven}"

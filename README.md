@@ -14,9 +14,9 @@ strictly chronological evaluation.
 **Headline findings** (primary design, n = 7,344 hourly rows):
 
 - **The multicollinearity is real but moderate.** Max VIF is 15.15. The Belsley scaled
-  condition index is 64.4, driven by the intercept with S3 and S4; a second dependency,
-  temperature–humidity, sits at 43.0. The raw-scale index of 39,935.8 is a units
-  artefact, not dependence.
+  condition index is 64.4, driven by the intercept with S3 and S4. Two more dependencies sit
+  at 46.6 (S1 with S2) and 43.0 (temperature with humidity). The raw-scale index of 39,935.8
+  is a units artefact, not dependence.
 - **Ridge has almost nothing to fix when n ≫ p.** Five data-driven penalty rules choose
   α = 0.45–3.98. That removes 0.25–2.21% of analytical coefficient variance (0.34–2.95%
   by block bootstrap), because the smallest eigenvalue of Z′Z is 262.7. A 25% reduction
@@ -98,9 +98,10 @@ Key facts (all checked in code; details in [data/README.md](data/README.md)):
 
 ## Setup and reproduction
 
-Tested with Python 3.13.7 on Windows 11. The versions are pinned in `requirements.txt`
-(numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0, scikit-learn 1.10.0,
-matplotlib 3.11.2).
+Needs Python `3.12` or newer. The stored results come from Python 3.13.7 on Windows 11, and
+Python 3.12.3, 3.13.18 and 3.14.6 on Linux give the same values. The package versions are
+pinned in `requirements.txt` (numpy 2.5.5, pandas 3.1.2, scipy 1.18.1, statsmodels 0.15.0,
+scikit-learn 1.10.0, matplotlib 3.11.2).
 
 ```powershell
 python -m venv .venv

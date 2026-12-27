@@ -98,7 +98,7 @@ design = primary, n = 7,344; mean ± SD across folds (ddof = 1)
 
 ## Does the R2 gap exceed fold-to-fold dispersion? (gap=24, paired over 5 folds)
 
-| A | B | folds | mean dR2 (A-B) | SD of diff | paired t | p | fold SD A | fold SD B | |mean diff| > fold SD? |
+| A | B | folds | mean dR2 (A-B) | SD of diff | paired t | p | fold SD A | fold SD B | \|mean diff\| > fold SD? |
 |---|---|---|---|---|---|---|---|---|---|
 | Ridge-HKB | PCR-TSCV | 5 | +0.0146 | 0.0319 | 1.03 | 0.363 | 0.0395 | 0.0645 | False |
 | Ridge-LW | PCR-TSCV | 5 | +0.0148 | 0.0320 | 1.03 | 0.360 | 0.0396 | 0.0645 | False |
