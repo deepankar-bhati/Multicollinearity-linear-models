@@ -498,7 +498,7 @@ def run_audit(path: Path = config.RAW_XLSX) -> dict[str, Any]:
     t_obs = clean["T"].dropna()
     t_neg = t_obs[t_obs < 0]
 
-    # Sensor block: the 5 metal-oxide sensors, met, and C6H6(GT) (see report).
+    # Sensor block: the 5 metal-oxide sensors, met, and C6H6(GT) (see data/README.md).
     sensor_block = [*config.METAL_OXIDE_SENSORS, *config.METEOROLOGY, "C6H6(GT)"]
     block_identical, block_mask = shared_missing_mask(clean, sensor_block)
     block_runs = missing_runs(block_mask)

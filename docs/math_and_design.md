@@ -47,8 +47,8 @@ With hat matrix H(α) = 11′/n + Z(Z′Z + αI)⁻¹Z′:
 
 | Scaling | Max η (primary) | What it measures |
 |---|---:|---|
-| Raw + intercept | 39,935.8 | Mostly **units** (sensors ~1,000 vs AH ~1). Rescaling one column changes it by > 100×. |
-| Unit-length + intercept (Belsley) | 64.4 | Genuine dependence, **including the intercept**: CI 64.4 is const + S3 + S4 (columns that vary little around large means); CI 43.0 is T–RH–AH; CI 46.6 is S1–S2 (competing). |
+| Raw + intercept | 39,935.8 | Mostly **units** (sensors ~1,000 vs AH ~1). Rescaling one column can change it by > 100×. |
+| Unit-length + intercept (Belsley) | 64.4 | Genuine dependence, **including the intercept**: CI 64.4 is const + S3 + S4 (S3 falls as S4 rises, so a weighted sum of the two is close to constant); CI 43.0 is T–RH–AH; CI 46.6 is S1–S2 (competing). |
 | Centred + unit-length | 10.85 | √(λ_max/λ_min) of R. Blind to the intercept: centring makes it orthogonal, so that dependency then affects only b₀. |
 
 The 0.5-VDP rule needs two variables on one component. S2's variance is split 0.477 /
@@ -67,7 +67,7 @@ dependency rather than silently dropped.
 Positively correlated errors carry less information than n independent ones. The
 calendar-day block bootstrap gives an OLS coefficient-variance trace of 0.02067, against
 the formula's 0.002447: **8.45×**. Other schemes give 6.2–10.6×, and the 2-day blocks
-give the most, so these are lower bounds. Newey–West HAC SEs at the Andrews bandwidth
+give the most, so these are probably lower bounds. Newey–West HAC SEs at the Andrews bandwidth
 (L = 42) are 2.2–3.7× the OLS SEs for the slopes.
 
 ### A5. Why adding C6H6 raises R² (it is not "collinearity helping")
@@ -87,15 +87,15 @@ It also inflates max VIF from 15.15 to 61.05.
 
 ### A6. Why the NOx(GT) target collapses out of sample (regime shift, not VIF)
 
-In-sample R² is 0.8414; out of sample it is 0.6390 ± 0.2021. X is the CO design (VIF
-15.48). Folds 1–2 train on March–September only (mean NOx 131.7 / 136.4 ppb):
+In-sample R² is 0.8414; out of sample it is 0.6390 ± 0.2021. X is the CO design (max VIF
+15.48 on these rows). Folds 1–2 train within March–September only (mean NOx 131.7 / 136.4 ppb):
 
 - Fold 1 tests on a more volatile July–September (mean 147.2, SD 132.9). It predicts a
   mean of 93.5 and scores R² 0.4104.
 - Fold 2 tests on September–December (mean 394.7). It predicts a mean of 283.3 and scores
   R² 0.4433.
 
-Once winter enters training, folds 3–4 score R² 0.8266 and 0.8267. All of these are in
+Once autumn enters training, folds 3–4 score R² 0.8266 and 0.8267. All of these are in
 `metrics.json → supplementary.nox_fold_stats`.
 
 ### A7. Jolliffe's warning, out of sample
@@ -131,8 +131,9 @@ carries R² 0.0216, more than PC5 and PC6 together.
 Without a constant, the raw columns give VIFs of 17–179 instead of a maximum of 15.15,
 because the auxiliary R² is then uncentred: it rewards columns for having means far from
 zero, not only for depending on each other. The maximum of 15.15 is
-checked against diag(R⁻¹) to < 1e-8. Across all designs the largest correct VIF is
-65.49, and only with the sensor-derived benzene column.
+checked against diag(R⁻¹) to < 1e-8. Across the six linear designs the largest correct VIF is
+65.49, and only with the sensor-derived benzene column. The 48-column design of §7 reaches
+2,006.49.
 
 **2. How should the raw condition index of about 40,000 be read?**
 It comes from the raw design, so it mostly measures units. On Belsley's unit-length scaling
@@ -140,21 +141,21 @@ it is 64.4: real, strong dependence (> 30), and it names the culprits. Centred, 
 10.85. All three are reported because each answers a different question.
 
 **3. Why does ridge barely improve on OLS?**
-Tuning is not the cause. Five independent rules (HKB, LW, GCV, LOO, nested TS-CV) all choose α between 0.45
-and 3.98, and none sits on the 1e-4 to 1e7 grid edge. With n = 7,344 the smallest
-eigenvalue of Z′Z is 262.7, so these α remove 0.25–2.21% of analytical variance. Ridge
-has little to fix when n ≫ p.
+Tuning is not the cause. On the full sample, five different rules (HKB, LW, GCV, LOO, nested
+TS-CV) all choose α between 0.45 and 3.98, and none sits on the 1e-4 to 1e7 grid edge. With
+n = 7,344 the smallest eigenvalue of Z′Z is 262.7, so these α remove 0.25–2.21% of analytical
+variance. Ridge has little to fix when n ≫ p.
 
 **4. Can ridge cut coefficient variance by 25% without hurting accuracy?**
-Yes, at α = 56.91: out-of-sample R² is 0.8392, against 0.8391 for OLS. But no
-data-driven rule selects that α. The 25% is also analytical, so it assumes i.i.d. errors;
-the calendar-day bootstrap gives 30.01% at the same α. A variance reduction means little
-without its α, its error assumptions and its accuracy, since α → ∞ removes 100%.
+Yes, at α = 56.91: out-of-sample R² is 0.8392, against 0.8391 for OLS. But on the full
+sample no data-driven rule selects that α. The 25% is also analytical, so it assumes i.i.d.
+errors; the calendar-day bootstrap gives 30.01% at the same α. A variance reduction means
+little without its α, its error assumptions and its accuracy, since α → ∞ removes 100%.
 
 **5. Why do HKB and LW scale differently?**
-HKB's denominator b′b scales as 1/n, which cancels the n in α = n·k. LW's denominator is
-the fitted sum of squares, which does not scale at all. Plug LW into standardised data
-naively and α comes out 7,344× too small. This is tested.
+HKB's denominator b′b is n times smaller in standardised space, so the formula gives α = n·k
+by itself. LW's denominator is the fitted sum of squares, which does not scale at all. Plug LW
+into standardised data naively and α comes out 7,344× too small. This is tested.
 
 **6. Why not trust the OLS standard errors?**
 Durbin–Watson is 0.50 and Breusch–Pagan LM is 846.5. The block bootstrap says the
@@ -169,9 +170,11 @@ counts rows) removes the strong short-range part. The ablation barely moves OLS 
 
 **8. Why not use random K-fold?**
 Shuffling puts neighbouring hours (ρ₁ ≈ 0.75) in train and test, so the model is
-graded on near-copies of its training rows. Every model gets 0.8867 there, which
-inflates R² by +0.043 to +0.062 and hides the fold-to-fold spread (SD 0.0135 vs
-0.04–0.06). It is reported only as a labelled leaky baseline.
+graded on near-copies of its training rows and never has to predict a later season. Every
+model gets 0.8867 there, 0.043 to 0.062 above the chronological R², and that hides
+the fold-to-fold spread (SD 0.0135 vs 0.04–0.06). Not all of that gap is leakage: random folds
+also train on more rows (5,875 against 1,200–6,096). It is reported only as a labelled leaky
+baseline.
 
 **9. Is Ridge-TSCV (0.8438) better than OLS (0.8391)?**
 Not demonstrably. The paired difference is +0.0048 (p = 0.507, descriptive), and it
@@ -181,8 +184,10 @@ OLS (fold 1) and within 0.0010 of it (folds 2–4).
 
 **10. Adding benzene improves R² by 0.036. Does that show collinear features help?**
 No. Benzene is a monotone transform of S2, so it acts as a curvature term. Adding S2²
-gives 0.8750 vs 0.8754 with benzene. The right fix is a nonlinear S2 term, not a
-redundant column that pushes max VIF from 15 to 61.
+gives 0.8750 vs 0.8754 with benzene. The right fix is a nonlinear S2 term, centred before
+squaring: max VIF is 20.47 in the p = 11 design (§7), against 61.05 with the benzene column.
+Centring matters because raw S2 and its square are as collinear as S2 and benzene; it does not
+change the OLS fit.
 
 **11. Is adding S2² cherry-picking, given that C6H6 is a curve in S2?**
 For p = 11 on its own, it could be. So p = 15 squares all five metal-oxide sensors
@@ -265,8 +270,9 @@ silently splice across gaps, and "keep only stretches of at least 58 h" would di
 
 Breusch–Pagan LM = 846.5 (p ≈ 2e-177) and White LM = 2846.8 (p ≈ 0). Monthly residual
 SD over complete months ranges from 0.292 (Aug 2004, n = 428) to 0.736 (Nov 2004,
-n = 679), a 2.53× ratio (exactly 2.525); the partial months Mar 2004 and Apr 2005 are excluded. Winter
-residuals are larger.
+n = 679), a 2.53× ratio (exactly 2.525); the partial months Mar 2004 and Apr 2005 are excluded.
+Residuals are larger in the colder half of the year: 0.42–0.74 from October to March, against
+0.29–0.37 from April to September.
 
 **Consequence.** The textbook ridge and OLS covariance σ̂²(·)⁻¹ assumes i.i.d.
 homoscedastic errors. **Both** parts fail here: the errors are autocorrelated (DW 0.50)
@@ -294,7 +300,7 @@ separation for every fold:
 residual ρ falls from 0.75 at lag 1 to 0.33 at lag 24. It also keeps the last
 training hour and the first test hour at least one full diurnal cycle apart. It does
 **not** remove diurnal dependence; no finite gap can. gap = 0 and gap = 72 are reported
-as an ablation. Test blocks are 1,224 rows (about 51 days), so cross-boundary leakage
+as an ablation. Test blocks are 1,224 rows (51 days' worth of hours), so cross-boundary leakage
 affects at most the first day or so of each block either way.
 
 ### 2.2 Newey–West HAC standard errors
@@ -327,8 +333,8 @@ The two agree to within 5% here, so the gap structure does not drive the conclus
 **Result.** At L = 42, HAC SEs are **2.2–3.7×** the ordinary SEs for the slopes (1.9–4.0×
 over the whole range L = 10 to 72). t-statistics fall from 62.6 to 16.9 for `PT08.S2`, and
 two coefficients lose significance: `PT08.S5(O3)` (t: −4.0 → −1.1) and `RH`
-(t: −2.6 → −1.2). HC3 alone (heteroscedasticity only) changes SEs by 0.90–2.29× (largest for
-S2), so autocorrelation is the larger effect.
+(t: −2.6 → −1.2). HC3 alone (heteroscedasticity only) changes SEs by 0.90–2.29×. Autocorrelation
+is the larger effect for every slope except S2, where HC3 already gives 2.29× of the 3.72×.
 
 ### 2.3 Bootstrap for coefficient variance
 
@@ -370,7 +376,7 @@ Schemes (B = 1,000 each):
 
    These are therefore *not* 24 h or 48 h blocks. The median stretch of 23 h caps them.
 4. **Explicit limit.** Blocks of at most 1–2 days break dependence at lags of 24 h and
-   more (residual ρ₂₄ = 0.33, ρ₄₈ = 0.19), so bootstrap variances are **lower bounds**.
+   more (residual ρ₂₄ = 0.33, ρ₄₈ = 0.19), so bootstrap variances are probably **lower bounds**.
    Supporting this, the 2-day blocks give a larger OLS variance than 1-day blocks
    (trace 0.02589 vs 0.02067).
 
@@ -426,8 +432,10 @@ With n = 7,344 and κ(R) = 118, the OLS coefficients are already precise, so the
 little variance for ridge to remove. LOO and GCV choose *smaller* α than time-series CV
 (0.45–2.0 vs 4.0). That is the expected direction: under positive autocorrelation,
 leave-one-out validates on rows whose neighbours are in training, which rewards fitting
-more closely. Across outer folds the TS-CV α varies from 1.4 to 158 (small early
-training sets prefer more shrinkage). This instability is a finding, not noise to hide.
+more closely. Across the 15 outer training folds the TS-CV α varies from 1.4 to 158. The two
+smallest training sets (folds 0 and 1) pick 22 to 63. Later folds pick 1.4 to 7.1, except fold 2
+at gap 72, which picks the 158 (and about 2 at the other two gaps). This instability is a
+finding, not noise to hide.
 
 ---
 
@@ -488,11 +496,12 @@ keeps at least (262.7/266.7)² = 97% of its variance:
 | TS-CV (gap 24) | 3.9811 | 7.9587 | 2.206% | 2.949% |
 | **α for 25% analytical** | **56.91** | 7.4835 | **25.000%** | 30.01% |
 
-A 25% reduction needs α ≈ 57, about a fifth of e_min. **No data-driven method picks
-an α anywhere near it.** At α = 56.91 the outer-CV (gap 24) score is RMSE 0.5527 and
-R² 0.8392, against OLS at RMSE 0.5508 and R² 0.8391. So a 25% cut costs almost no
-accuracy, but only with a hand-chosen α. The 25% is also the i.i.d. formula's figure; the
-calendar-day bootstrap gives 30.01% at the same α (Figure 08).
+A 25% reduction needs α ≈ 57, about a fifth of e_min. **On the full sample no data-driven
+method picks an α anywhere near it**; only nested TS-CV on some smaller outer training folds
+does (§3.4). At α = 56.91 the outer-CV (gap 24) score is RMSE 0.5527 and R² 0.8392, against OLS
+at RMSE 0.5508 and R² 0.8391. So a 25% cut costs almost no accuracy, but only with a hand-chosen
+α. The 25% is also the i.i.d. formula's figure; the calendar-day bootstrap gives 30.01% at the
+same α (Figure 08).
 
 **The analytical variance is wrong in absolute terms.** The calendar-day bootstrap OLS
 trace is 0.02067 against the i.i.d. formula's 0.002447, **8.45× larger** (6.2–10.6×
@@ -524,7 +533,7 @@ they are driven by α relative to eⱼ.
   The gap costs little because each test block holds 1,224 rows (51 days' worth of hours, spread over more calendar time).
 - **Leakage baseline.** Random shuffled 5-fold gives R² 0.8867 for every model
   (+0.043 to +0.062 over chronological), with fold SD 0.0135. Shuffling neighbouring
-  hours into train and test inflates the score and hides the fold-to-fold instability.
+  hours into train and test inflates the score and hides the fold-to-fold instability (FAQ 8).
 
 ### 6.3 Secondary designs (gap 24; n stated per row)
 
@@ -540,14 +549,13 @@ they are driven by α relative to eⱼ.
 Adding the sensor-derived C6H6 column raises R² by 0.036 on identical rows **only
 because it acts as a nonlinear basis function of S2**. Adding S2² gives 0.8750 and
 log(S2) gives 0.8742, against 0.8754 with C6H6 (§A5). It is not
-new chemical signal, and collinearity is not helping; the same gain comes without
-pushing VIF from 15 to 61. The NOx(GT) target falls from 0.8414 in-sample to 0.6390
+new chemical signal, and collinearity is not helping; a centred S2² gives the same gain without
+pushing max VIF to 61 (FAQ 10). The NOx(GT) target falls from 0.8414 in-sample to 0.6390
 out of sample because of a seasonal regime shift, not collinearity (§A6).
 Designs with analysers choose much larger TS-CV α (median 224–282). Seven
 CV-selected α values in secondary designs (six TS-CV, one LOO), and none in the
-primary, sit at the lower grid edge α = 1e-4. That means "no penalty": at that α,
-p − df(α) ≤ 2.8e-6 in every design, so the fit is OLS to six decimals. It does not
-mean the grid is too narrow at the top.
+primary, sit at the lower grid edge α = 1e-4. That means "no penalty": in those folds the
+test R² equals that of OLS to within 1e-6. It does not mean the grid is too narrow at the top.
 
 ### 6.4 Sign stability (all 8 predictors)
 

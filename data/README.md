@@ -31,8 +31,8 @@ UCI release.
 ## Why `.xlsx`, not `.csv`
 
 The archive also ships `AirQualityUCI.csv`. That file rounds several columns: the
-`PT08.*` sensors, `NOx(GT)` and `NO2(GT)` to 0.5, `C6H6(GT)`, `T` and `RH` to 0.05, and
-`AH` to 0.00005. The workbook keeps the full stored precision. `CO(GT)` and `NMHC(GT)`
+`PT08.*` sensors, `NOx(GT)` and `NO2(GT)` to whole numbers, `C6H6(GT)`, `T` and `RH` to one
+decimal, and `AH` to four. The workbook keeps the full stored precision. `CO(GT)` and `NMHC(GT)`
 are identical in both files.
 
 The workbook values carry single-precision artefacts (for example, `T = -1.8999999761581`
@@ -62,7 +62,7 @@ analysers at road level in an Italian city.
   temperatures (minimum -1.9 °C).
 - **`NMHC(GT)`** is 90.2% missing (8,443 of 9,357). It is only observed until
   `2004-05-01 00:00`, so it is excluded from every model.
-- **Sensor block outage.** Nine columns (`PT08.S1`–`S5`, `T`, `RH`, `AH`) plus `C6H6(GT)`
+- **Shared sensor outages.** Nine columns (`PT08.S1`–`S5`, `T`, `RH`, `AH` and `C6H6(GT)`)
   share one identical missingness mask: 366 rows, spread over **16 separate runs**
   (longest 76 h, 2005-02-08 17:00 to 2005-02-11 20:00). It is not a single block.
 - **`C6H6(GT)` is an exact monotone function of `PT08.S2(NMHC)`** in this release. Each of

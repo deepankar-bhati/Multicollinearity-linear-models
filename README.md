@@ -13,14 +13,14 @@ strictly chronological evaluation.
 
 **Headline findings** (primary design, n = 7,344 hourly rows):
 
-- **The multicollinearity is real but moderate.** Max VIF is 15.15. The Belsley scaled
-  condition index is 64.4, driven by the intercept with S3 and S4. Two more dependencies sit
-  at 46.6 (S1 with S2) and 43.0 (temperature with humidity). The raw-scale index of 39,935.8
-  is a units artefact, not dependence.
-- **Ridge has almost nothing to fix when n ≫ p.** Five data-driven penalty rules choose
-  α = 0.45–3.98. That removes 0.25–2.21% of analytical coefficient variance (0.34–2.95%
-  by block bootstrap), because the smallest eigenvalue of Z′Z is 262.7. A 25% reduction
-  needs α = 56.91.
+- **The multicollinearity is strong by the usual rules of thumb.** Max VIF is 15.15 (above
+  10). The Belsley scaled condition index is 64.4 (above 30), driven by the intercept with S3
+  and S4. Two more dependencies sit at 46.6 (S1 with S2) and 43.0 (temperature with humidity).
+  The raw-scale index of 39,935.8 mostly reflects the columns' different units.
+- **Even so, ridge has almost nothing to fix when n ≫ p.** On the full sample, five data-driven
+  penalty rules choose α = 0.45–3.98. That removes 0.25–2.21% of analytical coefficient variance
+  (0.34–2.95% by block bootstrap), because the smallest eigenvalue of Z′Z is 262.7. A 25%
+  reduction needs α = 56.91.
 - **No model beats another beyond fold-to-fold noise.** Out-of-sample R² is
   0.8246–0.8438 at `gap = 24`. Random K-fold inflates every model to 0.8867.
 - **Textbook i.i.d. coefficient variance is 8.45× too small** under the observed
@@ -28,9 +28,9 @@ strictly chronological evaluation.
 - **The benzene "reference" column is sensor-derived.** `C6H6(GT)` is an exact monotone
   transform of `PT08.S2(NMHC)` (Spearman 1.0000). Its R² gain (0.8391 → 0.8754) is
   matched by simply adding S2² (0.8750).
-- **Curvature helps; ridge still doesn't.** In a secondary extension, squaring the five
-  sensors lifts OLS R² to 0.8838. Ridge matters for accuracy only in an over-wide
-  48-column design. See the [extension](#regime-stress-test-extension-p--11-15-48).
+- **Curvature helps; ridge still doesn't.** In a secondary extension, adding the squares of the
+  five sensors and a daily cycle lifts OLS R² to 0.8838. Ridge matters for accuracy only in an
+  over-wide 48-column design. See the [extension](#regime-stress-test-extension-p--11-15-48).
 
 Derivations, design choices and an FAQ are in [docs/math_and_design.md](docs/math_and_design.md).
 
@@ -89,7 +89,8 @@ Key facts (all checked in code; details in [data/README.md](data/README.md)):
 - **Missing values:** coded as `-200` and matched exactly. A `< 0` rule would wrongly
   delete 14 genuine sub-zero temperatures.
 - **Dropped column:** `NMHC(GT)` is 90.2% missing and excluded.
-- **Sensor outage:** one shared outage of 366 hours in 16 runs (longest 76 h).
+- **Sensor outages:** the five sensors, `T`, `RH`, `AH` and `C6H6(GT)` go missing together,
+  for 366 hours in 16 runs (longest 76 h).
 - **CO analyser gaps:** 131 of its 145 single-hour gaps fall at exactly 04:00, which
   points to a scheduled routine. Targets are never imputed.
 - **Samples:** per-design complete cases. The primary has n = 7,344 rows in 196
@@ -126,7 +127,7 @@ minute on a laptop.
   training hour and the first test hour is 25–27 h. Ablations: `gap = 0` and `gap = 72`
   (74–77 h).
 - **Fitting:** the scaler, PCA, ridge α and PCR k are all fitted inside each training
-  fold. α and k come from an inner `TimeSeriesSplit` on the training rows only.
+  fold. For Ridge-TSCV and PCR-TSCV, α and k come from an inner `TimeSeriesSplit` on those rows.
 - **Leaky baseline:** random shuffled 5-fold is reported **only** to show how much
   leakage inflates scores.
 - **Leakage tests:** `tests/test_leakage.py` asserts that training timestamps come first,
@@ -214,7 +215,7 @@ descriptive only.
 | α for a 25% analytical reduction | 56.9080 | 7.4835 | 25.000% | 30.01% |
 
 - **Why so little.** The smallest eigenvalue of Z′Z is 262.7 (the smallest singular
-  value of Z is 16.21), and every data-driven α is below 4.
+  value of Z is 16.21), and every data-driven α in the table is below 4.
 - **The 25% reference point.** At α = 56.91 the outer-CV RMSE is 0.5527 and R² 0.8392, against OLS
   at RMSE 0.5508 and R² 0.8391.
 - **Absolute scale.** The bootstrap OLS variance is **8.45×** the i.i.d. formula (6.18×
@@ -242,12 +243,13 @@ descriptive only.
 | + log(S2) | 0.8742 |
 
 C6H6 works only as a nonlinear basis function of S2 (S2 and S2² explain 0.999905 of
-its variance on the same 7,344 rows). Collinearity is not helping, and it adds no new chemical signal.
+its variance on the same 7,344 rows). It adds no new chemical signal, and collinearity is not
+helping.
 
-**Why NOx collapses.** In-sample R² is 0.8414. Training sets that end in September
-under-predict autumn NOx: fold 2 has a test mean of 394.7 ppb against a predicted 283.3,
-and R² 0.4433. This is a seasonal regime shift, not VIF (the X design has the same
-15.48).
+**Why NOx collapses.** In-sample R² is 0.8414. The training set that ends in September
+under-predicts autumn NOx: fold 2 has a test mean of 394.7 ppb against a predicted 283.3,
+and R² 0.4433. This is a seasonal regime shift, not collinearity: the predictors are the same
+as for CO, with a max VIF of 15.48 on these rows.
 
 ### 5. Sign stability (OLS, standardised coefficients)
 
@@ -327,7 +329,7 @@ The p = 8 reductions differ from Results table 3 because that table uses full-sa
   [docs/math_and_design.md](docs/math_and_design.md).
 - **These results are exploratory.** The designs were specified after the primary results
   were known and are scored on the same folds. The OLS gain over p = 8 appears in every
-  fold, but over half of it comes from fold 1, and with 5 overlapping folds it is
+  fold, but over half of it comes from fold 1, and with 5 overlapping training sets it is
   descriptive (paired p = 0.088 for p = 11 and 0.079 for p = 15). The bootstrap describes
   full-sample uncertainty with the transform and α fixed, as in the primary analysis.
 
@@ -353,14 +355,14 @@ All figures are 220 DPI and use a colour-blind-safe palette. They are regenerate
   it does not test whether they reduce the residual autocorrelation (DW 0.501).
 - **No untouched holdout.** The extension reuses the primary outer folds, so its gains need
   confirming on new data.
-- **The NOx(GT) target is not stationary across seasons.** A linear calibration trained
-  without winter data fails on winter. Seasonal recalibration or drift-aware models are
-  the natural next step.
-- **5 overlapping folds** give little power for model comparison; the paired t-values
-  are descriptive.
-- **Bootstrap variances are lower bounds.** Blocks of at most 2 days cannot keep the
-  24 h+ dependence (residual ACF at lag 24 is 0.3335). Gap-respecting stationary blocks
-  are truncated by the short stretches (median 23 h).
+- **The NOx(GT) target is not stationary across seasons.** A linear calibration trained only
+  up to September fails on the autumn that follows (R² 0.4433). Seasonal recalibration or
+  drift-aware models are the natural next step.
+- **5 folds with overlapping training sets** give little power for model comparison; the paired
+  t-values are descriptive.
+- **Bootstrap variances are probably too low.** Blocks of at most 2 days lose most of the
+  dependence at lags of 24 h and more (residual ACF at lag 24 is 0.3335). Gap-respecting
+  stationary blocks are truncated by the short stretches (median 23 h).
 - **Statistical findings are specific to this site and period** (one Italian road-level
   station, 2004–2005).
 - **Reproducibility detail.** pandas 3 stores this index at microsecond resolution.
